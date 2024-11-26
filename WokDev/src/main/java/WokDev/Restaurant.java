@@ -1,11 +1,8 @@
 package src.main.java.WokDev;
 
 import java.util.concurrent.Semaphore;
-import java.util.logging.Logger;
 
 public class Restaurant{
-    private static final Logger log = Logger.getLogger(Restaurant.class.getName());
-
     private static final int MAX_PLACES = 25;
     private final Semaphore clientPlace = new Semaphore(MAX_PLACES);
 
