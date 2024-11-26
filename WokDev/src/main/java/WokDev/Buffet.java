@@ -17,6 +17,10 @@ public class Buffet {
             return this.amount;
         }
 
+        public String getName() {
+            return this.name;
+        }
+
         public void takeFood(int amount) {
             System.out.println("Taking " + amount + " of " + this.name + ". Remaining: " + this.amount + " g");
             this.amount -= amount;
@@ -40,14 +44,6 @@ public class Buffet {
 
     public Component[] getComponents() {
         return components;
-    }
-
-    public void takeFood(int index, int amount) {
-        components[index].takeFood(amount);
-    }
-
-    public void addFood(int index, int amount) {
-        components[index].addFood(amount);
     }
 
     public void takeFood(){

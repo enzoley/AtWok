@@ -1,6 +1,6 @@
 package src.main.java.WokDev;
 
-public class Stand extends Thread{
+public class Stand{
 
     public void chief() throws InterruptedException {
         while(true){
