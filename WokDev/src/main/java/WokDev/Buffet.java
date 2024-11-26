@@ -1,5 +1,7 @@
 package src.main.java.WokDev;
 
+import java.util.Random;
+
 public class Buffet {
 
     public class Component {
@@ -9,6 +11,10 @@ public class Buffet {
         public Component(String name, int amount) {
             this.name = name;
             this.amount = amount;
+        }
+
+        public int getAmount() {
+            return this.amount;
         }
 
         public void takeFood(int amount) {
@@ -42,6 +48,14 @@ public class Buffet {
 
     public void addFood(int index, int amount) {
         components[index].addFood(amount);
+    }
+
+    public void takeFood(){
+        Random random = new Random();
+        for(Component component : components) {
+            int amount = random.nextInt(100);
+            component.takeFood(amount);
+        }
     }
 
 }
