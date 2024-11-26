@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/AtWok.iml" filepath="$PROJECT_DIR$/.idea/AtWok.iml" />
+      <module fileurl="file://$PROJECT_DIR$/WokDev.iml" filepath="$PROJECT_DIR$/WokDev.iml" />
     </modules>
   </component>
 </project>
