@@ -1,4 +1,4 @@
-package WokDev;
+package src.main.java.WokDev;
 
 public class Restaurant {
     private static final int MAX_PLACES = 25;

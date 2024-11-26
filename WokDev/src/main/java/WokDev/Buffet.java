@@ -1,8 +1,8 @@
-package WokDev;
+package src.main.java.WokDev;
 
 public class Buffet {
 
-    private class Component {
+    public class Component {
         private String name;
         private int amount;
 
@@ -30,6 +30,10 @@ public class Buffet {
         components[1] = new Component("Meat", 1000);
         components[2] = new Component("Vegetables", 1000);
         components[3] = new Component("Noddles", 1000);
+    }
+
+    public Component[] getComponents() {
+        return components;
     }
 
     public void takeFood(int index, int amount) {
