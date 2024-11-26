@@ -1,3 +1,5 @@
+package WokDev;
+
 public class Buffet {
 
     private class Component {
