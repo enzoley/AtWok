@@ -1,4 +1,4 @@
-package src.main.java.WokDev;
+package src.main.java.dev;
 
 import java.util.Random;
 import java.util.logging.Logger;
@@ -19,7 +19,7 @@ public class Client extends Thread{
         try {
             sitOnTable();
             chooseFood();
-            goToChief();
+            goToStand();
             eat();
             goOut();
         } catch (InterruptedException e) {
@@ -39,7 +39,7 @@ public class Client extends Thread{
         restaurant.getBuffet().takeFood();
     }
 
-    private void goToChief() throws InterruptedException {
+    private void goToStand() throws InterruptedException {
         log.info("Client "+ index +": WAITING for Chief.");
         restaurant.getStand().chief();
     }

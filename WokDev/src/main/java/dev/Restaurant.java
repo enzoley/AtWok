@@ -1,4 +1,4 @@
-package src.main.java.WokDev;
+package src.main.java.dev;
 
 import java.util.concurrent.Semaphore;
 
@@ -19,6 +19,7 @@ public class Restaurant{
 
     public void placeClient() throws InterruptedException {
         clientPlace.acquire();
+
     }
 
     public void freePlace() {

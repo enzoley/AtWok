@@ -1,6 +1,6 @@
-package src.main.java.WokDev;
+package src.main.java.dev;
 
-import src.main.java.WokDev.Buffet.Component;
+import src.main.java.dev.Buffet.Component;
 
 public class Employe extends Thread{
     Buffet buffet;

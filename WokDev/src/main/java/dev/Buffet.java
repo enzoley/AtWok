@@ -1,4 +1,4 @@
-package src.main.java.WokDev;
+package src.main.java.dev;
 
 import java.util.Random;
 
