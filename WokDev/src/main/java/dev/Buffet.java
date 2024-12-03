@@ -55,7 +55,7 @@ public class Buffet {
             int amount = random.nextInt(100);
             synchronized(component) {
                 while(component.getAmount() - amount < 0) {
-                    client.wait();
+                    component.wait();
                 }
             }
             component.takeFood(amount);

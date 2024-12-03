@@ -13,6 +13,7 @@ public class Restaurant{
     public Restaurant(){
         this.buffet = new Buffet();
         this.stand = new Stand();
+        this.stand.getChef().start();
         this.employe = new Employe(this.buffet);
         this.employe.start();
     }

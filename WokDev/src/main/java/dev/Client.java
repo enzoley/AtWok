@@ -9,7 +9,6 @@ public class Client extends Thread{
     private static final Logger log = Logger.getLogger(Client.class.getName());
     private final Restaurant restaurant;
     private final int index;
-    private static Semaphore semaChief = new Semaphore(1);
 
     public Client(Restaurant restaurant, int i) {
         this.restaurant = restaurant;
@@ -43,10 +42,7 @@ public class Client extends Thread{
 
     private void goToStand() throws InterruptedException {
         log.info("Client "+ index +": WAITING for Chief.");
-        semaChief.acquire();
-        restaurant.getStand().chief(this);
-        this.wait();
-        semaChief.release();
+        restaurant.getStand().getChef().setClientAtStand(this);
     }
 
     private void eat() throws InterruptedException {
