@@ -46,10 +46,15 @@ public class Buffet {
         return components;
     }
 
-    public void takeFood(){
+    public void takeFood(Client client) throws InterruptedException {
         Random random = new Random();
         for(Component component : components) {
             int amount = random.nextInt(100);
+            synchronized(component) {
+                while(component.getAmount() - amount < 0) {
+                    client.wait();
+                }
+            }
             component.takeFood(amount);
         }
     }

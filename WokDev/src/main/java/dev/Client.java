@@ -34,9 +34,9 @@ public class Client extends Thread{
         log.info("Client "+ index +": ENTER into Restaurant.");
     }
 
-    private void chooseFood(){
+    private void chooseFood() throws InterruptedException {
         log.info("Client "+ index +": CHOOSING its food.");
-        restaurant.getBuffet().takeFood();
+        restaurant.getBuffet().takeFood(this);
     }
 
     private void goToStand() throws InterruptedException {
