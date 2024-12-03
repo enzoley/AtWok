@@ -22,13 +22,16 @@ public class Buffet {
         }
 
         public synchronized void takeFood(int amount) {
-            System.out.println("Taking " + amount + " of " + this.name + ". Remaining: " + this.amount + " g");
-            this.amount -= amount;
+                this.amount -= amount;
+                System.out.println("Taking " + amount + " of " + this.name + ". Remaining: " + this.amount + " g");
         }
 
         public synchronized void addFood(int amount) {
-            System.out.println("Putting " + amount + " of " + this.name + ". Remaining: " + this.amount + " g");
-            this.amount += amount;
+            synchronized (this) {
+                this.amount += amount;
+                System.out.println("Putting " + amount + " of " + this.name + ". Remaining: " + this.amount + " g");
+                notifyAll();
+            }
         }
     }
 
