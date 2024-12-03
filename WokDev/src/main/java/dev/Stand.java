@@ -1,4 +1,4 @@
-package src.main.java.dev;
+package dev;
 
 public class Stand{
 

@@ -1,4 +1,4 @@
-package src.main.java.dev;
+package dev;
 
 import java.util.concurrent.Semaphore;
 
