@@ -1,13 +1,13 @@
 package dev;
 
+
 public class Stand{
 
-    public void chief() throws InterruptedException {
+    public void chief(Client client) throws InterruptedException {
         while(true){
-            wait();
             System.out.println("Chief is cooking");
             Thread.sleep(400);
-            notifyAll();
+            client.notify();
         }
     }
 }
