@@ -1,20 +1,41 @@
 package dev;
 
 import java.util.Random;
-import java.util.concurrent.Semaphore;
-import java.util.logging.Logger;
 
+
+/**
+ * Class that implements client behavior.
+ */
 public class Client extends Thread{
 
-    private static final Logger log = Logger.getLogger(Client.class.getName());
+    /**
+     * Reference to the restaurant in which the client will eat.
+     */
     private final Restaurant restaurant;
-    private final int index;
 
+    /**
+     * Client id.
+     */
+    public final int index;
+
+    /**
+     * Client constructor
+     * @param restaurant Reference to the restaurant in which the client will eat.
+     * @param i Client id.
+     */
     public Client(Restaurant restaurant, int i) {
         this.restaurant = restaurant;
         this.index = i;
     }
 
+    /**
+     * Implements the client behavior:
+     *  - Come into the restaurant and sit at a table.
+     *  - Get foods from the buffet.
+     *  - Go to the stand to make your food cooked by the chief.
+     *  - Eat.
+     *  - Go out to the restaurant.
+     */
     @Override
     public void run() {
         try {
@@ -29,30 +50,48 @@ public class Client extends Thread{
         }
     }
 
-
+    /**
+     * Client sit at a table of the restaurant.
+     * @throws InterruptedException if the current thread is interrupted
+     */
     private void sitOnTable() throws InterruptedException {
-        restaurant.placeClient();
-        log.info("Client "+ index +": ENTER into Restaurant.");
+        restaurant.takeASeat();
+        System.out.println("Client "+ index +": ENTER into Restaurant.");
     }
 
+    /**
+     * Client goes to the buffet to choose his food.
+     * @throws InterruptedException if takeFood method from Buffet throws InterruptedException.
+     */
     private void chooseFood() throws InterruptedException {
-        log.info("Client "+ index +": CHOOSING its food.");
-        restaurant.getBuffet().takeFood(this);
+        System.out.println("Client "+ index +": CHOOSING its food.");
+        restaurant.getBuffet().takeFood();
     }
 
+    /**
+     * Client goes to the stand to make his food cooked by the chief.
+     * @throws InterruptedException if any thread interrupted the current thread before or while the current thread was waiting.
+     */
     private void goToStand() throws InterruptedException {
-        log.info("Client "+ index +": WAITING for Chief.");
-        restaurant.getStand().getChef().setClientAtStand(this);
+        System.out.println("Client "+ index +": WAITING for Chief");
+        restaurant.getStand().goToChief(this);
     }
 
+    /**
+     * Clients eats his food at the table (between 200 and 300 ms).
+     * @throws InterruptedException if any thread has interrupted the current thread.
+     */
     private void eat() throws InterruptedException {
-        log.info("Client "+ index +": EATING.");
+        System.out.println("Client "+ index +": EATING");
         Random random = new Random();
         Thread.sleep((random.nextInt(100)+200));
     }
 
-    private void goOut() throws InterruptedException {
-        restaurant.freePlace();
-        log.info("Client "+ index +": GOES OUT");
+    /**
+     * The client goes out from the restaurant.
+     */
+    private void goOut() {
+        restaurant.leaveTheSeat();
+        System.out.println("Client "+ index +": GOES OUT");
     }
 }

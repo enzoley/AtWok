@@ -2,41 +2,19 @@ package dev;
 
 import java.util.Random;
 
+/**
+ * Implements the buffet and plates it is composed of.
+ */
 public class Buffet {
 
-    public class Component {
-        private String name;
-        private int amount;
+    /**
+     * Table of components.
+     */
+    private final Component[] components;
 
-        public Component(String name, int amount) {
-            this.name = name;
-            this.amount = amount;
-        }
-
-        public int getAmount() {
-            return this.amount;
-        }
-
-        public String getName() {
-            return this.name;
-        }
-
-        public synchronized void takeFood(int amount) {
-                this.amount -= amount;
-                System.out.println("Taking " + amount + " of " + this.name + ". Remaining: " + this.amount + " g");
-        }
-
-        public synchronized void addFood(int amount) {
-            synchronized (this) {
-                this.amount += amount;
-                System.out.println("Putting " + amount + " of " + this.name + ". Remaining: " + this.amount + " g");
-                notifyAll();
-            }
-        }
-    }
-
-    private Component[] components;
-
+    /**
+     * Buffet constructor
+     */
     public Buffet() {
         components = new Component[4];
         components[0] = new Component("Fish", 1000);
@@ -45,21 +23,83 @@ public class Buffet {
         components[3] = new Component("Noddles", 1000);
     }
 
+    /**
+     * Components table getter
+     * @return the table of components
+     */
     public Component[] getComponents() {
         return components;
     }
 
-    public void takeFood(Client client) throws InterruptedException {
+    /**
+     * Client take food from the different components of the Buffet.
+     * @throws InterruptedException if takeFood method from component throws InterruptedException.
+     */
+    public void takeFood() throws InterruptedException {
         Random random = new Random();
         for(Component component : components) {
             int amount = random.nextInt(100);
-            synchronized(component) {
-                while(component.getAmount() - amount < 0) {
-                    component.wait();
-                }
-            }
             component.takeFood(amount);
         }
     }
 
+
+    /**
+     * Inner class that implements the component
+     */
+    public static class Component {
+        /**
+         * Name of the component
+         */
+        private final String name;
+
+        /**
+         * Food weight of the component (in grams)
+         */
+        private int amount;
+
+        /**
+         * Component constructor
+         * @param name name of the component
+         * @param amount Food weight of the component (in grams)
+         */
+        public Component(String name, int amount) {
+            this.name = name;
+            this.amount = amount;
+        }
+
+        /**
+         * Food weight getter
+         * @return Food weight of the component (in grams)
+         */
+        public int getAmount() {
+            return this.amount;
+        }
+
+
+        /**
+         * Synchronized method to take food from the component.
+         * @param amount food weight to take (in grams)
+         * @throws InterruptedException if any thread interrupted the current thread before or while the current thread was waiting.
+         */
+        public synchronized void takeFood(int amount) throws InterruptedException {
+                while(this.amount < amount) {
+                    wait();
+                }
+                this.amount -= amount;
+                System.out.println("Buffet : " + amount + " of " + this.name + " taken. REMAINING: " + this.amount + " g");
+        }
+
+        /**
+         * Synchronized method to add food weight to the component.
+         * @param amount food weight to add (in grams)
+         */
+        public synchronized void addFood(int amount) {
+            synchronized (this) {
+                this.amount += amount;
+                System.out.println("Buffet: " + amount + " of " + this.name + " add. REMAINING: " + this.amount + " g");
+                notifyAll();
+            }
+        }
+    }
 }
