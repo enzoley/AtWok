@@ -16,13 +16,13 @@ The project is a lab assignment for the Concurrency and Operating Systems module
 - go back into the ```java``` folder.
 - launch the command : ```java dev.Restaurant```
 
-## Main Features
+## Main features
 
 - Client Management: Clients can sit, choose food, go to stands, eat, and leave the restaurant.
 - Buffet Components: Each component (fish, vegetables, meat and Noddle) is managed dynamically with actions like "taking food" or "adding food".
 - Interactive Stand: Stand enable interactions between customers and chief.
 
-## Project Structure
+## Project structure
 
 - ```dev/```: Contains the main source files.
   - ```Buffet```: Manages the different food components.
