@@ -1,93 +1,47 @@
 # AtWok
 
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.istic.univ-rennes1.fr/tduluard/AtWok.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.istic.univ-rennes1.fr/tduluard/AtWok/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+"AtWok" is a project simulating interactions in a restaurant environment. It models elements such as customers, buffets, and stands to represent an interactive and synchronized dining process. This project is written in Java and leverages multi-threading mechanisms to coordinate the different entities.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Context
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+The project is a lab assignment for the Concurrency and Operating Systems module. Its main objective is to use the various synchronization techniques studied in class to efficiently manage concurrent access to shared resources and address synchronization issues in a multi-threaded environment.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Contributors
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- [Enzo LEROYER](enzo.leroyer@etudiant.univ-rennes.fr)
+- [Théo DULUARD](theo.duluard@etudiant.univ-rennes.fr)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Main Features
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- Client Management: Clients can sit, choose food, go to stands, eat, and leave the restaurant.
+- Buffet Components: Each component (fish, vegetables, meat and Noddle) is managed dynamically with actions like "taking food" or "adding food".
+- Interactive Stand: Stand enable interactions between customers and chief.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Project Structure
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- ```dev/```: Contains the main source files.
+  - ```Buffet```: Manages the different food components.
+  - ```Stand```: Merged with the chief. Coordinates interactions between clients and cooks.
+  - ```Client```: Implements customer behaviors and actions.
+  - ```Employee```: Simulate the behavior of the employee and actions.
+  - ```Restaurant```: Main class containing the buffet, employee and stand instances. To launch to start the simulation.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Synchronization management
 
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+1. When a client wants to enter the restaurant and sit at a table, they call ```acquire``` on the ```Semaphore```.
+   - If there is available capacity, they receive a "ticket" and can enter.
+   - If the restaurant is full, the client must wait until another client leaves. 
+2. When a client leaves the restaurant, they call ```release``` on the ```Semaphore```.
+   - This frees up a "ticket," allowing the next waiting client to enter.
+3. When a client wants to take some food at the buffet, client behavior uses ```synchronized``` method and:
+   - If there is enough food, he takes a part and go to the next dish or to the stand.
+   - Otherwise, the client waits until the Employee refill the dish.
+4. When an employee is arriving at a dish and try to refill it:
+   - The employee behavior uses a ```synchronized``` method that makes the employee until the component is no longer used by the current user client.
+   - He refills the component and notify it to clients.
+5. When a client is arriving to the stand:
+   - If the boolean variable ```chiefAvailable``` is set to ```True```, the food of a client can be cooked and the variable is set to ```False```.
+   - During this time, if another client arrives to the stand, he waits until the chief is free again.
+   - When the chief has finished to cook the client food, he will notify all the waiting clients.
