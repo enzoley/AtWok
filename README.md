@@ -8,10 +8,13 @@
 
 The project is a lab assignment for the Concurrency and Operating Systems module. Its main objective is to use the various synchronization techniques studied in class to efficiently manage concurrent access to shared resources and address synchronization issues in a multi-threaded environment.
 
-## Contributors
+## How to launch
 
-- [Enzo LEROYER](enzo.leroyer@etudiant.univ-rennes.fr)
-- [Théo DULUARD](theo.duluard@etudiant.univ-rennes.fr)
+- Open your favorite terminal.
+- Go into the ```WokDev/src/main/java/dev``` folder.
+- execute the command : ```javac *.java```
+- go back into the ```java``` folder.
+- launch the command : ```java dev.Restaurant```
 
 ## Main Features
 
@@ -45,3 +48,8 @@ The project is a lab assignment for the Concurrency and Operating Systems module
    - If the boolean variable ```chiefAvailable``` is set to ```True```, the food of a client can be cooked and the variable is set to ```False```.
    - During this time, if another client arrives to the stand, he waits until the chief is free again.
    - When the chief has finished to cook the client food, he will notify all the waiting clients.
+
+## Contributors
+
+- [Enzo LEROYER](enzo.leroyer@etudiant.univ-rennes.fr)
+- [Théo DULUARD](theo.duluard@etudiant.univ-rennes.fr)
